@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.2.1](https://github.com/dimatx/ks-days-until-card/releases/tag/v0.2.1)
+
+- **From start date** shows its progress bar again.
+
 ## [0.2.0](https://github.com/dimatx/ks-days-until-card/releases/tag/v0.2.0)
 
 - **Settings changed; check each card.** **Big text** and **Small text** are now one **Text (main / below)** choice, such as *Time left / event*, so the two lines can't conflict. Cards start on *Time till event / date*.

@@ -71,7 +71,7 @@ LET = {
     "icon_color": "=upcoming || today ? skin.primary : skin.muted",
     "window": "=clamp(num(config.final_days) ?? 30, 1, 365)",
     "days_left": "=timed ? left_ms / 86400000 : calendar_days",
-    "start_id": "=bar_mode == 'start' ? config.start_entity ?? '' : ''",
+    "start_id": "=bar_mode == 'start' ? (config.start_entity ?? '') : ''",
     "start_state": "=start_id != '' ? state(start_id) : null",
     "start_ago": "=start_state == null ? null : timed ? (minutes_until(start_state) == null ? null : -minutes_until(start_state) / 1440) : (days_until(start_state) == null ? null : -days_until(start_state))",
     "from_start": "=start_ago != null && start_ago + days_left > 0",

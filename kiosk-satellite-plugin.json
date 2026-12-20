@@ -4,7 +4,7 @@
   "id": "ks-days-until-card",
   "name": "Days until card",
   "icon": "icon.png",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.22",
   "description": "Days until an event, with a progress bar and hold-to-edit date.",
