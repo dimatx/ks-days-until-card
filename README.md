@@ -66,11 +66,10 @@ Private by design: the card uses the kiosk's existing Home Assistant connection 
 
 ## Development
 
-- Edit `tools/generate_template.py` and run it to regenerate `assets/cards/days-until.json`; don't edit the JSON by hand.
-- Build a ZIP: `python tools/build.py <path-to-this-repo>` from the [plugin SDK](https://github.com/jxlarrea/kiosk-satellite-plugins).
-- Test: `node --test tests/test_template.js`, then `KS_PLUGIN_SDK=<sdk> python tests/test_package.py` after a build.
-- Release: publish a `vX.Y.Z` release and the **Release** workflow attaches the assets. Never upload them by hand.
-- See the [changelog](CHANGELOG.md). Report bugs in [Issues](https://github.com/dimatx/ks-days-until-card/issues).
+- **Test:** `node --test tests/test_template.js`, then `KS_PLUGIN_SDK=<sdk> python tests/test_package.py` after a build.
+- **Build:** edit `tools/generate_template.py` (not the generated JSON) and run it. Then `python tools/build.py <path-to-this-repo>` from the [plugin SDK](https://github.com/jxlarrea/kiosk-satellite-plugins).
+- **Release:** publish a `vX.Y.Z` release and the **Release** workflow attaches the assets. Never upload them by hand.
+- **More:** [changelog](CHANGELOG.md) and [Issues](https://github.com/dimatx/ks-days-until-card/issues).
 
 ## More Kiosk Satellite plugins
 
