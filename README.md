@@ -12,7 +12,7 @@ Point the card at a Home Assistant date helper and name the event. Hold the card
 
 - **Looks like your other tiles.** Same icon, text sizes and font as built-in cards, following each display's text size.
 - **Fits any size.** Narrow cards switch to shorter forms (`38d till Italy`, `38d`) and the countdown always stays.
-- **Progress you can read.** An optional bar fills from a start date, such as when you booked, or over the final days. One-row cards show it too.
+- **Progress you can read.** An optional bar fills from a start date, such as when you booked, or over the last weeks. One-row cards show it too.
 - **Edit by holding.** Hold to pick a new date. Cancel leaves the helper untouched.
 
 ## Install
@@ -32,9 +32,9 @@ Or add `https://github.com/dimatx/ks-days-until-card` under **Settings → Plugi
 | Date helper | The `input_datetime` helper with the event's date |
 | Event name | Such as **Italy**. Empty uses the helper's name |
 | Text (main / below) | One choice sets both lines, written *main / below* |
-| Progress bar | **Off**, **From start date** or **Over final days** |
-| Start date | Where the bar starts. Used only by **From start date** |
-| Final days | How many days before the event the bar starts. Used only by **Over final days**. 30 by default |
+| Progress bar | **Off**, **From a start date** or **Starts N days before** |
+| Start date | Where the bar starts. Used only by **From a start date** |
+| Start filling (days before) | N: how many days before the event the bar starts filling. Used only by **Starts N days before**. 30 by default |
 
 | Text (main / below) | Shows |
 | --- | --- |
@@ -56,7 +56,7 @@ Or add `https://github.com/dimatx/ks-days-until-card` under **Settings → Plugi
 | After the date | **Italy has passed**, never a negative number. |
 | Missing, unavailable or time-only helper | **Select a date helper**, **Date unavailable** or **Use a helper with a date** |
 
-**From start date** fills with the share of time from the start date to the event that has passed, and hides while the start date is missing. **Over final days** starts filling that many days before the event, so a 38-day countdown with 30 final days stays empty for 8 days.
+**From a start date** fills with the share of time from the start date to the event that has passed, and hides while the start date is missing. **Starts N days before** starts filling that many days before the event, so with N = 30, a 38-day countdown stays empty for 8 more days.
 
 ## Layout
 

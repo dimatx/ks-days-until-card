@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.2.2](https://github.com/dimatx/ks-days-until-card/releases/tag/v0.2.2)
+
+- Clearer progress bar wording: **From a start date** or **Starts N days before**, with N set in **Start filling (days before)**. Saved choices are unchanged.
+
 ## [0.2.1](https://github.com/dimatx/ks-days-until-card/releases/tag/v0.2.1)
 
 - **From start date** shows its progress bar again.

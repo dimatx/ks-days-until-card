@@ -4,7 +4,7 @@
   "id": "ks-days-until-card",
   "name": "Days until card",
   "icon": "icon.png",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.22",
   "description": "Days until an event, with a progress bar and hold-to-edit date.",
@@ -90,11 +90,11 @@
               },
               {
                 "value": "start",
-                "label": "From start date"
+                "label": "From a start date"
               },
               {
                 "value": "final",
-                "label": "Over final days"
+                "label": "Starts N days before"
               }
             ]
           },
@@ -109,7 +109,7 @@
           {
             "key": "final_days",
             "type": "number",
-            "name": "Final days",
+            "name": "Start filling (days before)",
             "min": 1,
             "max": 365,
             "step": 1,
