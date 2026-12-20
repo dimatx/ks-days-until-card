@@ -10,9 +10,9 @@ Point the card at a Home Assistant date helper and name the event. Hold the card
 
 ## Highlights
 
-- **You choose what's big.** Pick the big and small text separately: the phrase, countdown, event name or date.
-- **Fits any size.** Text scales to the card and switches to shorter forms (`38d till Italy`, `38d`) instead of cutting words off.
-- **Progress you can read.** An optional bar fills from a start date, such as when you booked, to the event.
+- **Looks like your other tiles.** Same icon, text sizes and font as built-in cards, following each display's text size.
+- **Fits any size.** Narrow cards switch to shorter forms (`38d till Italy`, `38d`) and the countdown always stays.
+- **Progress you can read.** An optional bar fills from a start date, such as when you booked, or over the final days. One-row cards show it too.
 - **Edit by holding.** Hold to pick a new date. Cancel leaves the helper untouched.
 
 ## Install
@@ -27,17 +27,24 @@ Or add `https://github.com/dimatx/ks-days-until-card` under **Settings → Plugi
 2. On a native dashboard, choose **Add card → Days until**.
 3. Pick the helper and enter the event name, such as **Italy**.
 
-| Setting | Choices | Default |
-| --- | --- | --- |
-| Date helper | An `input_datetime` helper with a date | — |
-| Event name | Any text, such as **Italy** | — |
-| Big text | **Phrase** (38 days till Italy), **Countdown** (38 days), **Event name**, **Date** | Phrase |
-| Small text | **Date**, **Event name**, **till Italy**, **Countdown**, **Phrase**, **None** | Date |
-| Progress bar | On or off | Off |
-| Start date | Optional second date helper; the bar fills from it to the event | — |
-| Progress window (days) | 1–365. Without a start date, the bar fills over the last N days | 30 |
+| Setting | What it does |
+| --- | --- |
+| Date helper | The `input_datetime` helper with the event's date |
+| Event name | Such as **Italy**. Empty uses the helper's name |
+| Text (main / below) | One choice sets both lines, written *main / below* |
+| Progress bar | **Off**, **From start date** or **Over final days** |
+| Start date | Where the bar starts. Used only by **From start date** |
+| Final days | How many days before the event the bar starts. Used only by **Over final days**. 30 by default |
 
-For **38 days** over **Italy**, set Big text to **Countdown** and Small text to **Event name**.
+| Text (main / below) | Shows |
+| --- | --- |
+| Time till event / date *(default)* | **38 days till Italy** over Jan 26, 2027 |
+| Time till event / nothing | **38 days till Italy** |
+| Time left / event | **38 days** over Italy |
+| Time left / till event | **38 days** over till Italy |
+| Time left / date | **38 days** over Jan 26, 2027 |
+| Event / time left | **Italy** over 38 days |
+| Date / time till event | **Jan 26, 2027** over 38 days till Italy |
 
 ## What it shows
 
@@ -49,16 +56,17 @@ For **38 days** over **Italy**, set Big text to **Countdown** and Small text to 
 | After the date | **Italy has passed**, never a negative number. |
 | Missing, unavailable or time-only helper | **Select a date helper**, **Date unavailable** or **Use a helper with a date** |
 
-With a start date, the bar shows how much of the time since then has passed. Without one, it starts filling inside the progress window, so a 38-day countdown with a 30-day window stays empty for 8 days.
+**From start date** fills with the share of time from the start date to the event that has passed, and hides while the start date is missing. **Over final days** starts filling that many days before the event, so a 38-day countdown with 30 final days stays empty for 8 days.
 
 ## Layout
 
 | Card size | Shows |
 | --- | --- |
-| One row | Big and small text on one line, shortening to keep the countdown (`Italy · 38d`, then `38d`). No bar. |
-| Two or more rows | Big text over small text, with the bar beneath. |
+| One row | Both lines joined on one line, shortening to keep the countdown (`Italy · 38d`, then `38d`). The bar sits beside the text when there is room, else under it. |
+| Two or more rows | The main line over the line below, with the bar under both. |
+| One or two columns | No icon. |
 
-Small text is hidden when it would repeat the big text. Resize with the native grid controls; the card measures its real width.
+The line below is hidden when it would repeat the main line. Text wraps, then ends with "…", like built-in tiles.
 
 ## Privacy
 

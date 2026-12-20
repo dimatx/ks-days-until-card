@@ -4,9 +4,8 @@ const { join } = require("node:path");
 const { test } = require("node:test");
 
 const template = JSON.parse(readFileSync(join(__dirname, "..", "assets", "cards", "days-until.json")));
-const [headBlock, subBlock] = template.child.children;
 const NOW = new Date(2026, 11, 19, 12, 0, 0);
-const SIZE = { title: 22, name: 16, state: 14 };
+const SIZE = { title: 22, name: 16, state: 14, row: 56, gap: 8 };
 const DAY = 86400000;
 
 const parse = (value) => {
@@ -61,12 +60,12 @@ function evaluate(vars, expression) {
 function render(options) {
   const vars = scope(options);
   for (const [key, expression] of Object.entries(template.let)) vars[key] = evaluate(vars, expression);
-  const line = (op) => ({ text: evaluate(vars, op.text), size: evaluate(vars, op.size) });
-  const head = headBlock.ops.find((op) => evaluate(vars, op.visible));
   return {
-    head: line(head),
-    sub: evaluate(vars, subBlock.visible) ? line(subBlock.ops[0]).text : null,
+    head: { text: vars.line_text, lines: vars.head_lines },
+    sub: vars.show_sub ? vars.sub_text : null,
     bar: vars.show_bar ? vars.progress : null,
+    rowBar: vars.row_bar ? (vars.inline_ok ? "inline" : "underline") : undefined,
+    icon: vars.icon_on,
     hold: (value) => {
       const v = { ...vars, value };
       return {
@@ -100,43 +99,48 @@ test("default card reads as a phrase with the date below", () => {
   assert.equal(r.sub, "Jan 26, 2027");
 });
 
-test("big and small text are independent choices", () => {
-  const r = render({ config: card({ headline: "countdown", subtext: "name" }), entity: trip });
-  assert.deepEqual([r.head.text, r.sub], ["38 days", "Italy"]);
-  const s = render({ config: card({ headline: "name", subtext: "till" }), entity: trip });
-  assert.deepEqual([s.head.text, s.sub], ["Italy", "till Italy"]);
-  assert.equal(render({ config: card({ subtext: "none" }), entity: trip }).sub, null);
-  assert.equal(render({ config: card({ headline: "countdown", subtext: "countdown" }), entity: trip }).sub, null);
+test("each text choice names its big and small text", () => {
+  const pair = (layout) => {
+    const r = render({ config: card({ layout }), entity: trip });
+    return [r.head.text, r.sub];
+  };
+  assert.deepEqual(pair("phrase"), ["38 days till Italy", null]);
+  assert.deepEqual(pair("count_name"), ["38 days", "Italy"]);
+  assert.deepEqual(pair("count_till"), ["38 days", "till Italy"]);
+  assert.deepEqual(pair("count_date"), ["38 days", "Jan 26, 2027"]);
+  assert.deepEqual(pair("name_count"), ["Italy", "38 days"]);
+  assert.deepEqual(pair("date_phrase"), ["Jan 26, 2027", "38 days till Italy"]);
 });
 
-test("text falls back to shorter forms as the card narrows", () => {
-  const at = (w) => render({ config: card(), entity: trip, box: { w, h: 30 } }).head.text;
-  assert.equal(at(400), "38 days till Italy");
-  assert.equal(at(140), "38d till Italy");
-  assert.equal(at(40), "38d");
-  assert.ok(render({ config: card(), entity: trip, box: { w: 60, h: 20 } }).head.size <= SIZE.title);
+test("text uses shorter forms as the card narrows, like a tile", () => {
+  const at = (columns, rows = 2) => render({ config: card({ grid_options: { columns, rows } }), entity: trip });
+  assert.equal(at(12).head.text, "38 days till Italy");
+  assert.equal(at(3).head.text, "38 days till Italy");
+  assert.equal(at(1).head.text, "38d");
+  assert.equal(at(12).icon, true);
+  assert.equal(at(2).icon, false);
 });
 
 test("one row combines both lines and always keeps the countdown", () => {
-  const row = (w, extra) =>
-    render({ config: card({ grid_options: { columns: 6, rows: 1 }, ...extra }), entity: trip, box: { w, h: 24 } }).head.text;
-  assert.equal(row(600), "38 days till Italy \u00b7 Jan 26, 2027");
-  assert.equal(row(600, { headline: "name", subtext: "countdown" }), "Italy \u00b7 38 days");
-  assert.equal(row(30, { headline: "name", subtext: "countdown" }), "38d");
-  assert.equal(row(30, { headline: "date", subtext: "none" }), "38d");
+  const row = (columns, extra) =>
+    render({ config: card({ grid_options: { columns, rows: 1 }, ...extra }), entity: trip }).head.text;
+  assert.equal(row(6), "38 days till Italy \u00b7 Jan 26, 2027");
+  assert.equal(row(12, { layout: "name_count" }), "Italy \u00b7 38 days");
+  assert.equal(row(1, { layout: "name_count" }), "38d");
+  assert.equal(row(1, { layout: "date_phrase" }), "38d");
 });
 
 test("today, passed and timed targets", () => {
   assert.equal(render({ config: card(), entity: helper("2026-12-19") }).head.text, "Italy is today");
-  assert.equal(render({ config: card({ headline: "countdown" }), entity: helper("2026-12-19") }).head.text, "Today");
+  assert.equal(render({ config: card({ layout: "count_date" }), entity: helper("2026-12-19") }).head.text, "Today");
   assert.equal(render({ config: card(), entity: helper("2026-12-01") }).head.text, "Italy has passed");
-  const hours = render({ config: card({ headline: "countdown" }), entity: helper("2026-12-19 17:30:00", { time: true }) });
+  const hours = render({ config: card({ layout: "count_date" }), entity: helper("2026-12-19 17:30:00", { time: true }) });
   assert.equal(hours.head.text, "5 hours");
   assert.equal(hours.sub, "Dec 19, 2026 \u00b7 5:30 PM");
   const minute = helper("2026-12-19 12:01:00", { time: true });
-  assert.equal(render({ config: card({ headline: "countdown" }), entity: minute }).head.text, "1 minute");
+  assert.equal(render({ config: card({ layout: "count_date" }), entity: minute }).head.text, "1 minute");
   const soon = helper("2026-12-19 12:00:30", { time: true });
-  assert.equal(render({ config: card({ headline: "countdown" }), entity: soon }).head.text, "Less than 1 minute");
+  assert.equal(render({ config: card({ layout: "count_date" }), entity: soon }).head.text, "Less than 1 minute");
 });
 
 test("setup problems are named instead of counted", () => {
@@ -148,14 +152,31 @@ test("setup problems are named instead of counted", () => {
   assert.equal(r.hold("2027-01-01").action, "none");
 });
 
-test("progress uses the window, or the start date when one is set", () => {
-  const bar = (extra, states) => render({ config: card({ progress: true, ...extra }), entity: trip, states }).bar;
-  assert.equal(bar({}), 0);
-  close(bar({ window_days: 60 }), 22 / 60);
-  close(bar({ start_entity: "input_datetime.start" }, { "input_datetime.start": "2026-11-29" }), 20 / 58);
-  assert.equal(bar({ start_entity: "input_datetime.start" }, { "input_datetime.start": "2027-01-01" }), 0);
-  close(bar({ start_entity: "input_datetime.start", window_days: 60 }, {}), 22 / 60);
-  assert.equal(render({ config: card({ progress: true, grid_options: { columns: 6, rows: 1 } }), entity: trip }).bar, null);
+test("the progress choice alone decides how the bar fills", () => {
+  const bar = (extra, states) => render({ config: card(extra), entity: trip, states }).bar;
+  const start = { bar: "start", start_entity: "input_datetime.start" };
+  assert.equal(bar({}), null);
+  assert.equal(bar({ bar: "final" }), 0);
+  close(bar({ bar: "final", final_days: 60 }), 22 / 60);
+  close(bar(start, { "input_datetime.start": "2026-11-29" }), 20 / 58);
+  assert.equal(bar(start, { "input_datetime.start": "2027-01-01" }), 0);
+  assert.equal(bar({ ...start, final_days: 60 }, {}), null);
+  close(bar({ ...start, bar: "final", final_days: 60 }, { "input_datetime.start": "2026-11-29" }), 22 / 60);
+});
+
+test("one row shows the bar inline when there is room, else as an underline", () => {
+  const row = (columns, extra = {}) =>
+    render({ config: card({ bar: "final", final_days: 60, grid_options: { columns, rows: 1 }, ...extra }), entity: trip });
+  const wide = row(12);
+  assert.equal(wide.bar, null);
+  assert.equal(wide.rowBar, "inline");
+  assert.equal(wide.head.text, "38 days till Italy \u00b7 Jan 26, 2027");
+  const narrow = row(3);
+  assert.equal(narrow.rowBar, "underline");
+  assert.equal(narrow.head.text, "38d till Italy");
+  assert.equal(narrow.head.lines, 1);
+  assert.equal(row(12, { bar: "off" }).rowBar, undefined);
+  assert.equal(render({ config: card({ bar: "final", grid_options: { columns: 6, rows: 1 } }) }).rowBar, undefined);
 });
 
 test("hold edits the helper with the precision it stores", () => {

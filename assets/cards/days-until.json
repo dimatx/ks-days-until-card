@@ -1,16 +1,18 @@
 {
   "type": "box",
-  "align": "center",
-  "padding": "=tiny ? [4, 3] : one_row ? [2, 8] : [8, columns <= 3 ? 6 : 12]",
+  "padding": "=config.grid_options.rows == 1 ? [4, 8, 4, 13] : (config.grid_options.columns ?? 6) <= 6 ? [8, 10] : [10, 16]",
+  "radius": "=size.radius",
   "let": {
     "columns": "=config.grid_options.columns ?? 6",
     "rows": "=config.grid_options.rows ?? 2",
     "tiny": "=columns <= 2",
     "one_row": "=rows == 1",
     "tall": "=rows != 'auto' && rows >= 3",
-    "headline": "=config.headline ?? 'phrase'",
-    "subtext": "=config.subtext ?? 'date'",
+    "layout": "=config.layout ?? 'phrase_date'",
+    "headline": "=layout == 'name_count' ? 'name' : layout == 'date_phrase' ? 'date' : layout == 'phrase_date' || layout == 'phrase' ? 'phrase' : 'countdown'",
+    "subtext": "=layout == 'phrase' ? 'none' : layout == 'count_name' ? 'name' : layout == 'count_till' ? 'till' : layout == 'name_count' ? 'countdown' : layout == 'date_phrase' ? 'phrase' : 'date'",
     "title": "=config.title || entity.name || 'Event'",
+    "bar_mode": "=config.bar ?? 'off'",
     "configured": "=config.entity != null && config.entity != ''",
     "editable": "=entity.domain == 'input_datetime' && !entity.unavailable && entity.attributes.has_date == true",
     "timed": "=entity.attributes.has_time == true",
@@ -46,19 +48,29 @@
     "labelled": "=valid && (headline == 'name' || headline == 'date')",
     "row_head": "=labelled ? row_full : head_full",
     "row_core": "=labelled ? short : head_mid",
-    "main_size": "=one_row ? size.name * 1.15 : headline == 'phrase' || !valid ? (tall ? size.title * 1.35 : size.title) : (tall ? size.title * 1.7 : size.title * 1.3)",
-    "min_size": "=one_row ? size.state * 0.9 : size.state",
-    "sub_size": "=size.state",
-    "main_color": "=upcoming || today ? skin.primary : skin.text",
-    "show_sub": "=!one_row && sub_full != ''",
-    "show_bar": "=config.progress == true && !one_row && valid",
-    "window": "=clamp(num(config.window_days) ?? 30, 1, 365)",
+    "rows_n": "=rows == 'auto' ? 2 : rows",
+    "icon_on": "=columns > 2",
+    "line_chars": "=max(3, floor((columns * 62 - (icon_on ? (one_row ? 36 : 44) : 0) - (one_row ? 21 : 26)) / (0.56 * size.name)))",
+    "main_color": "=valid ? skin.text : skin.muted",
+    "icon_color": "=upcoming || today ? skin.primary : skin.muted",
+    "window": "=clamp(num(config.final_days) ?? 30, 1, 365)",
     "days_left": "=timed ? left_ms / 86400000 : calendar_days",
-    "start_id": "=config.start_entity ?? ''",
+    "start_id": "=bar_mode == 'start' ? config.start_entity ?? '' : ''",
     "start_state": "=start_id != '' ? state(start_id) : null",
     "start_ago": "=start_state == null ? null : timed ? (minutes_until(start_state) == null ? null : -minutes_until(start_state) / 1440) : (days_until(start_state) == null ? null : -days_until(start_state))",
     "from_start": "=start_ago != null && start_ago + days_left > 0",
-    "progress": "=!valid ? 0 : from_start ? clamp(start_ago / (start_ago + days_left), 0, 1) : clamp(1 - days_left / window, 0, 1)"
+    "progress": "=!valid ? 0 : bar_mode == 'start' ? (from_start ? clamp(start_ago / (start_ago + days_left), 0, 1) : 0) : clamp(1 - days_left / window, 0, 1)",
+    "bar_on": "=valid && (bar_mode == 'final' || (bar_mode == 'start' && from_start))",
+    "show_bar": "=bar_on && !one_row",
+    "row_bar": "=bar_on && one_row",
+    "show_sub": "=!one_row && sub_full != ''",
+    "inline_ok": "=row_bar && len(row_core) <= floor(line_chars * 0.6)",
+    "head_lines": "=one_row ? (row_bar && !inline_ok ? 1 : clamp(floor((size.row - 8) / (size.name * 1.1)), 1, 2)) : clamp(floor((rows_n * size.row + (rows_n - 1) * size.gap - 24 - (show_sub ? size.state * 1.1 + 4 : 0) - (show_bar ? 10 : 0)) / (size.name * 1.15)), 1, 3)",
+    "row_budget": "=inline_ok ? floor(line_chars * 0.6) : line_chars * head_lines",
+    "row_text": "=len(row_full) <= row_budget ? row_full : (len(row_head) <= row_budget ? row_head : (len(row_mid) <= row_budget ? row_mid : (len(row_core) <= row_budget ? row_core : (short))))",
+    "head_text": "=len(head_full) <= line_chars * head_lines ? head_full : (len(head_mid) <= line_chars * head_lines ? head_mid : (head_short))",
+    "line_text": "=one_row ? row_text : head_text",
+    "sub_text": "=len(sub_full) <= floor(line_chars * size.name / size.state) ? sub_full : (sub_mid)"
   },
   "hold": {
     "action": "=editable && value != null ? 'perform-action' : 'none'",
@@ -76,74 +88,117 @@
     }
   },
   "child": {
-    "type": "column",
-    "align": "stretch",
-    "justify": "center",
+    "type": "row",
+    "gap": "=config.grid_options.rows == 1 ? 10 : (config.grid_options.columns ?? 6) <= 6 ? 8 : 12",
+    "align": "center",
     "children": [
       {
-        "type": "vector",
-        "height": "=main_size * 1.3",
-        "ops": [
+        "type": "box",
+        "visible": "=icon_on",
+        "width": "=config.grid_options.rows == 1 ? 26 : 32",
+        "height": "=config.grid_options.rows == 1 ? 26 : 32",
+        "radius": 999,
+        "fill": "=alpha(icon_color, 0.18)",
+        "child": {
+          "type": "icon",
+          "icon": "=entity.icon ?? 'mdi:calendar-clock'",
+          "size": "=config.grid_options.rows == 1 ? 18 : (config.grid_options.columns ?? 6) <= 6 ? 20 : 22",
+          "color": "=icon_color"
+        }
+      },
+      {
+        "type": "column",
+        "flex": 1,
+        "align": "stretch",
+        "justify": "center",
+        "gap": "=config.grid_options.rows == 1 ? 0 : 4",
+        "children": [
           {
             "type": "text",
-            "x": "=box.w / 2",
-            "y": "=box.h / 2",
+            "text": "=line_text",
+            "size": "=size.name",
+            "weight": "semibold",
+            "line_height": "=config.grid_options.rows == 1 ? 1.1 : 1.15",
+            "max_lines": "=head_lines",
+            "color": "=main_color",
+            "visible": "=!inline_ok"
+          },
+          {
+            "type": "row",
+            "visible": "=inline_ok",
+            "gap": 12,
             "align": "center",
-            "baseline": "middle",
-            "weight": "bold",
-            "fill": "=main_color",
-            "text": "=min(main_size, box.w * 0.94 / (len(head_full) * 0.56)) >= min_size ? head_full : (min(main_size, box.w * 0.94 / (len(head_mid) * 0.56)) >= min_size ? head_mid : (head_short))",
-            "size": "=max(1, min(main_size, box.w * 0.94 / (len(min(main_size, box.w * 0.94 / (len(head_full) * 0.56)) >= min_size ? head_full : (min(main_size, box.w * 0.94 / (len(head_mid) * 0.56)) >= min_size ? head_mid : (head_short))) * 0.56)))",
-            "visible": "=!one_row"
+            "children": [
+              {
+                "type": "text",
+                "text": "=line_text",
+                "size": "=size.name",
+                "weight": "semibold",
+                "line_height": "=config.grid_options.rows == 1 ? 1.1 : 1.15",
+                "max_lines": 1,
+                "color": "=main_color"
+              },
+              {
+                "type": "box",
+                "visible": true,
+                "child": {
+                  "type": "progress",
+                  "value": "=progress",
+                  "height": 4,
+                  "radius": 999,
+                  "color": "=skin.primary",
+                  "track": "=alpha(skin.primary, 0.18)"
+                },
+                "flex": 1
+              }
+            ]
           },
           {
             "type": "text",
-            "x": "=box.w / 2",
-            "y": "=box.h / 2",
-            "align": "center",
-            "baseline": "middle",
-            "weight": "bold",
-            "fill": "=main_color",
-            "text": "=min(main_size, box.w * 0.94 / (len(row_full) * 0.56)) >= min_size ? row_full : (min(main_size, box.w * 0.94 / (len(row_head) * 0.56)) >= min_size ? row_head : (min(main_size, box.w * 0.94 / (len(row_mid) * 0.56)) >= min_size ? row_mid : (min(main_size, box.w * 0.94 / (len(row_core) * 0.56)) >= min_size ? row_core : (short))))",
-            "size": "=max(1, min(main_size, box.w * 0.94 / (len(min(main_size, box.w * 0.94 / (len(row_full) * 0.56)) >= min_size ? row_full : (min(main_size, box.w * 0.94 / (len(row_head) * 0.56)) >= min_size ? row_head : (min(main_size, box.w * 0.94 / (len(row_mid) * 0.56)) >= min_size ? row_mid : (min(main_size, box.w * 0.94 / (len(row_core) * 0.56)) >= min_size ? row_core : (short))))) * 0.56)))",
-            "visible": "=one_row"
-          }
-        ]
-      },
-      {
-        "type": "vector",
-        "visible": "=show_sub",
-        "height": "=sub_size * 1.45",
-        "ops": [
+            "visible": "=show_sub",
+            "text": "=sub_text",
+            "size": "=size.state",
+            "line_height": 1.1,
+            "max_lines": 1,
+            "color": "=skin.muted"
+          },
           {
-            "type": "text",
-            "x": "=box.w / 2",
-            "y": "=box.h / 2",
-            "align": "center",
-            "baseline": "middle",
-            "weight": "normal",
-            "fill": "=skin.muted",
-            "text": "=min(sub_size, box.w * 0.94 / (len(sub_full) * 0.56)) >= sub_size * 0.8 ? sub_full : (sub_mid)",
-            "size": "=max(1, min(sub_size, box.w * 0.94 / (len(min(sub_size, box.w * 0.94 / (len(sub_full) * 0.56)) >= sub_size * 0.8 ? sub_full : (sub_mid)) * 0.56)))"
+            "type": "box",
+            "visible": "=row_bar && !inline_ok",
+            "child": {
+              "type": "progress",
+              "value": "=progress",
+              "height": 3,
+              "radius": 999,
+              "color": "=skin.primary",
+              "track": "=alpha(skin.primary, 0.18)"
+            },
+            "padding": [
+              3,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "type": "box",
+            "visible": "=show_bar",
+            "child": {
+              "type": "progress",
+              "value": "=progress",
+              "height": 4,
+              "radius": 999,
+              "color": "=skin.primary",
+              "track": "=alpha(skin.primary, 0.18)"
+            },
+            "padding": [
+              4,
+              0,
+              0,
+              0
+            ]
           }
         ]
-      },
-      {
-        "type": "box",
-        "visible": "=show_bar",
-        "padding": [
-          7,
-          0,
-          0,
-          0
-        ],
-        "child": {
-          "type": "progress",
-          "value": "=progress",
-          "height": "=tall ? 6 : 4",
-          "color": "=skin.primary",
-          "track": "=alpha(skin.primary, 0.18)"
-        }
       }
     ]
   }

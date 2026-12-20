@@ -4,7 +4,7 @@
   "id": "ks-days-until-card",
   "name": "Days until card",
   "icon": "icon.png",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.22",
   "description": "Days until an event, with a progress bar and hold-to-edit date.",
@@ -43,79 +43,73 @@
             "placeholder": "From the helper"
           },
           {
-            "key": "headline",
+            "key": "layout",
             "type": "select",
-            "name": "Big text",
-            "default": "phrase",
+            "name": "Text (main / below)",
+            "default": "phrase_date",
             "options": [
               {
+                "value": "phrase_date",
+                "label": "Time till event / date"
+              },
+              {
                 "value": "phrase",
-                "label": "24 days till Italy"
+                "label": "Time till event / nothing"
               },
               {
-                "value": "countdown",
-                "label": "24 days"
+                "value": "count_name",
+                "label": "Time left / event"
               },
               {
-                "value": "name",
-                "label": "Italy"
+                "value": "count_till",
+                "label": "Time left / till event"
               },
               {
-                "value": "date",
-                "label": "Jan 26, 2027"
+                "value": "count_date",
+                "label": "Time left / date"
+              },
+              {
+                "value": "name_count",
+                "label": "Event / time left"
+              },
+              {
+                "value": "date_phrase",
+                "label": "Date / time till event"
               }
             ]
           },
           {
-            "key": "subtext",
+            "key": "bar",
             "type": "select",
-            "name": "Small text",
-            "default": "date",
-            "options": [
-              {
-                "value": "date",
-                "label": "Jan 26, 2027"
-              },
-              {
-                "value": "name",
-                "label": "Italy"
-              },
-              {
-                "value": "till",
-                "label": "till Italy"
-              },
-              {
-                "value": "countdown",
-                "label": "24 days"
-              },
-              {
-                "value": "phrase",
-                "label": "24 days till Italy"
-              },
-              {
-                "value": "none",
-                "label": "None"
-              }
-            ]
-          },
-          {
-            "key": "progress",
-            "type": "switch",
             "name": "Progress bar",
-            "default": false
+            "default": "off",
+            "options": [
+              {
+                "value": "off",
+                "label": "Off"
+              },
+              {
+                "value": "start",
+                "label": "From start date"
+              },
+              {
+                "value": "final",
+                "label": "Over final days"
+              }
+            ]
           },
           {
             "key": "start_entity",
             "type": "entity",
-            "name": "Start date (optional)",
+            "name": "Start date",
             "domains": [
               "input_datetime"
             ]
           },
           {
-            "key": "window_days",
+            "key": "final_days",
             "type": "number",
-            "name": "Progress window (days)",
+            "name": "Final days",
             "min": 1,
             "max": 365,
             "step": 1,

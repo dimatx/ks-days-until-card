@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/dimatx/ks-days-until-card/releases/tag/v0.2.0)
+
+- **Settings changed; check each card.** **Big text** and **Small text** are now one **Text (main / below)** choice, such as *Time left / event*, so the two lines can't conflict. Cards start on *Time till event / date*.
+- **Progress bar** is now **Off**, **From start date** or **Over final days**. **Start date** and **Final days** apply only to their own choice. Turn the bar on again on cards that had it.
+- The card now looks like built-in tiles: an icon, then text in the dashboard's name and state sizes and font. It follows each display's text size, which the old drawn text ignored.
+- One-row cards show the progress bar: beside the text when there is room, else under it.
+
 ## [0.1.1](https://github.com/dimatx/ks-days-until-card/releases/tag/v0.1.1)
 
 - Redrawn plugin icon. Shorter README and settings labels.

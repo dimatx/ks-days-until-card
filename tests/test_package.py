@@ -38,14 +38,11 @@ class PackageTest(unittest.TestCase):
         self.assertEqual(settings["entity"]["domains"], ["input_datetime"])
         self.assertEqual(settings["start_entity"]["domains"], ["input_datetime"])
         lets = TEMPLATE["let"]
-        self.assertIn(f"?? '{settings['headline']['default']}'", lets["headline"])
-        self.assertIn(f"?? '{settings['subtext']['default']}'", lets["subtext"])
-        self.assertIn(f"?? {settings['window_days']['default']}", lets["window"])
-        for option in settings["headline"]["options"]:
-            self.assertIn(f"'{option['value']}'", lets["head_full"] + lets["headline"])
-        for option in settings["subtext"]["options"]:
-            self.assertIn(f"'{option['value']}'", lets["sub_full"] + lets["subtext"])
-
+        self.assertIn(f"?? '{settings['layout']['default']}'", lets["layout"])
+        self.assertIn(f"?? '{settings['bar']['default']}'", lets["bar_mode"])
+        self.assertIn(f"?? {settings['final_days']['default']}", lets["window"])
+        for option in settings["bar"]["options"]:
+            self.assertIn(f"'{option['value']}'", lets["bar_on"] + lets["start_id"] + lets["bar_mode"])
 
 if __name__ == "__main__":
     unittest.main()
