@@ -4,7 +4,7 @@
   "id": "ks-days-until-card",
   "name": "Days until card",
   "icon": "icon.png",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.22",
   "description": "Days until an event, with a progress bar and hold-to-edit date.",
@@ -19,7 +19,7 @@
       {
         "key": "days-until",
         "name": "Days until",
-        "description": "Time until an event. Hold to change its date.",
+        "description": "Days until an event. Hold to change its date.",
         "icon": "mdi:calendar-clock",
         "group": "information",
         "template": "cards/days-until.json",
@@ -40,41 +40,37 @@
             "key": "title",
             "type": "text",
             "name": "Event name",
-            "placeholder": "From the helper"
+            "placeholder": "Uses the helper's name"
           },
           {
             "key": "layout",
             "type": "select",
-            "name": "Text (main / below)",
+            "name": "Text",
             "default": "phrase_date",
             "options": [
               {
                 "value": "phrase_date",
-                "label": "Time till event / date"
+                "label": "Days till event, then date"
               },
               {
                 "value": "phrase",
-                "label": "Time till event / nothing"
+                "label": "Days till event only"
               },
               {
                 "value": "count_name",
-                "label": "Time left / event"
-              },
-              {
-                "value": "count_till",
-                "label": "Time left / till event"
+                "label": "Days left, then event"
               },
               {
                 "value": "count_date",
-                "label": "Time left / date"
+                "label": "Days left, then date"
               },
               {
                 "value": "name_count",
-                "label": "Event / time left"
+                "label": "Event, then days left"
               },
               {
                 "value": "date_phrase",
-                "label": "Date / time till event"
+                "label": "Date, then days till event"
               }
             ]
           },
@@ -101,7 +97,7 @@
           {
             "key": "start_entity",
             "type": "entity",
-            "name": "Start date",
+            "name": "Start date helper",
             "domains": [
               "input_datetime"
             ]

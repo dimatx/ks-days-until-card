@@ -12,7 +12,7 @@ Point the card at a Home Assistant date helper and name the event. Hold the card
 
 - **Looks like your other tiles.** Same icon, text sizes and font as built-in cards, following each display's text size.
 - **Fits any size.** Narrow cards switch to shorter forms (`38d till Italy`, `38d`) and the countdown always stays.
-- **Progress you can read.** An optional bar fills from a start date, such as when you booked, or over the last weeks. One-row cards show it too.
+- **Progress you can read.** An optional bar fills from a start date, such as when you booked, or starting a set number of days before the event. One-row cards show it too.
 - **Edit by holding.** Hold to pick a new date. Cancel leaves the helper untouched.
 
 ## Install
@@ -31,20 +31,19 @@ Or add `https://github.com/dimatx/ks-days-until-card` under **Settings → Plugi
 | --- | --- |
 | Date helper | The `input_datetime` helper with the event's date |
 | Event name | Such as **Italy**. Empty uses the helper's name |
-| Text (main / below) | One choice sets both lines, written *main / below* |
+| Text | What the card says. The first part is the main line, the second the line below |
 | Progress bar | **Off**, **From a start date** or **Starts N days before** |
-| Start date | Where the bar starts. Used only by **From a start date** |
+| Start date helper | Where the bar starts. Used only by **From a start date** |
 | Start filling (days before) | N: how many days before the event the bar starts filling. Used only by **Starts N days before**. 30 by default |
 
-| Text (main / below) | Shows |
+| Text | Shows |
 | --- | --- |
-| Time till event / date *(default)* | **38 days till Italy** over Jan 26, 2027 |
-| Time till event / nothing | **38 days till Italy** |
-| Time left / event | **38 days** over Italy |
-| Time left / till event | **38 days** over till Italy |
-| Time left / date | **38 days** over Jan 26, 2027 |
-| Event / time left | **Italy** over 38 days |
-| Date / time till event | **Jan 26, 2027** over 38 days till Italy |
+| Days till event, then date *(default)* | **38 days till Italy** over Jan 26, 2027 |
+| Days till event only | **38 days till Italy** |
+| Days left, then event | **38 days** over Italy |
+| Days left, then date | **38 days** over Jan 26, 2027 |
+| Event, then days left | **Italy** over 38 days |
+| Date, then days till event | **Jan 26, 2027** over 38 days till Italy |
 
 ## What it shows
 
@@ -53,10 +52,10 @@ Or add `https://github.com/dimatx/ks-days-until-card` under **Settings → Plugi
 | More than a day away | Days, counted in the kiosk's timezone. |
 | On the last day, with a time set | Hours, then minutes. |
 | The day itself | **Italy is today** |
-| After the date | **Italy has passed**, never a negative number. |
+| After the date | **Italy has passed** (or **Passed**), never a negative number. |
 | Missing, unavailable or time-only helper | **Select a date helper**, **Date unavailable** or **Use a helper with a date** |
 
-**From a start date** fills with the share of time from the start date to the event that has passed, and hides while the start date is missing. **Starts N days before** starts filling that many days before the event, so with N = 30, a 38-day countdown stays empty for 8 more days.
+**From a start date** fills with the share of time from the start date to the event that has passed, and hides while the start date is missing. **Starts N days before** starts filling N days before the event, so with N = 30, a 38-day countdown stays empty for 8 more days.
 
 ## Layout
 

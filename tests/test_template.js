@@ -106,7 +106,6 @@ test("each text choice names its big and small text", () => {
   };
   assert.deepEqual(pair("phrase"), ["38 days till Italy", null]);
   assert.deepEqual(pair("count_name"), ["38 days", "Italy"]);
-  assert.deepEqual(pair("count_till"), ["38 days", "till Italy"]);
   assert.deepEqual(pair("count_date"), ["38 days", "Jan 26, 2027"]);
   assert.deepEqual(pair("name_count"), ["Italy", "38 days"]);
   assert.deepEqual(pair("date_phrase"), ["Jan 26, 2027", "38 days till Italy"]);
@@ -134,6 +133,7 @@ test("today, passed and timed targets", () => {
   assert.equal(render({ config: card(), entity: helper("2026-12-19") }).head.text, "Italy is today");
   assert.equal(render({ config: card({ layout: "count_date" }), entity: helper("2026-12-19") }).head.text, "Today");
   assert.equal(render({ config: card(), entity: helper("2026-12-01") }).head.text, "Italy has passed");
+  assert.equal(render({ config: card({ layout: "count_date" }), entity: helper("2026-12-01") }).head.text, "Passed");
   const hours = render({ config: card({ layout: "count_date" }), entity: helper("2026-12-19 17:30:00", { time: true }) });
   assert.equal(hours.head.text, "5 hours");
   assert.equal(hours.sub, "Dec 19, 2026 \u00b7 5:30 PM");

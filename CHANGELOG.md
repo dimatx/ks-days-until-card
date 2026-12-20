@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.3](https://github.com/dimatx/ks-days-until-card/releases/tag/v0.2.3)
+
+- Clearer wording. **Text** options read as the main line, then the line below, such as *Days left, then event*. Saved choices are unchanged.
+- *Days left / till event* was removed; cards that used it go back to *Days till event, then date*.
+- A passed event says **Passed** instead of "Time passed" or "Done".
+- The event name field says it uses the helper's name when empty, and **Start date** is now **Start date helper**.
+
 ## [0.2.2](https://github.com/dimatx/ks-days-until-card/releases/tag/v0.2.2)
 
 - Clearer progress bar wording: **From a start date** or **Starts N days before**, with N set in **Start filling (days before)**. Saved choices are unchanged.
