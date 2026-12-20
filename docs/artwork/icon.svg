@@ -1,22 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
   <defs>
     <linearGradient id="background" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#8fc7ff"/>
-      <stop offset="1" stop-color="#4f86e0"/>
+      <stop offset="0" stop-color="#f8b84c"/>
+      <stop offset="1" stop-color="#db8022"/>
     </linearGradient>
   </defs>
   <path fill="url(#background)" d="M0 0h256v256H0z"/>
   <g transform="translate(128 128) scale(1.07) translate(-128 -128)">
   <rect x="16" y="72" width="224" height="112" rx="56" fill="#1d2428"/>
-  <circle cx="72" cy="128" r="44" fill="#f2b35a"/>
-  <g fill="#fff6dc">
-    <rect x="48" y="106" width="48" height="46" rx="8"/>
-    <rect x="58" y="98" width="7" height="16" rx="3.5"/>
-    <rect x="79" y="98" width="7" height="16" rx="3.5"/>
+  <circle cx="72" cy="128" r="44" fill="#5fb3ad"/>
+  <g transform="translate(72 130)" fill="#fff1ba">
+    <rect x="-24" y="-22" width="48" height="46" rx="8"/>
+    <rect x="-15" y="-30" width="8" height="16" rx="4"/>
+    <rect x="7" y="-30" width="8" height="16" rx="4"/>
+    <rect x="-24" y="-8" width="48" height="4" fill="#5fb3ad"/>
+    <circle cx="0" cy="9" r="7" fill="#5fb3ad"/>
   </g>
-  <rect x="48" y="118" width="48" height="4" fill="#f2b35a"/>
-  <rect x="62" y="128" width="20" height="16" rx="3" fill="#1d2428"/>
-  <rect x="132" y="120" width="84" height="16" rx="8" fill="#3b464c"/>
-  <rect x="132" y="120" width="56" height="16" rx="8" fill="#f4f8f2"/>
+  <rect x="138" y="121" width="72" height="14" rx="7" fill="#4a565c"/>
+  <rect x="138" y="121" width="48" height="14" rx="7" fill="#f4f8f2"/>
   </g>
 </svg>

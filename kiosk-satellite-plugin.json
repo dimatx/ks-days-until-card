@@ -4,7 +4,7 @@
   "id": "ks-days-until-card",
   "name": "Days until card",
   "icon": "icon.png",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.22",
   "description": "Days until an event, with a progress bar and hold-to-edit date.",
@@ -94,7 +94,7 @@
               },
               {
                 "value": "none",
-                "label": "Nothing"
+                "label": "None"
               }
             ]
           },
@@ -115,7 +115,7 @@
           {
             "key": "window_days",
             "type": "number",
-            "name": "Progress window without a start (days)",
+            "name": "Progress window (days)",
             "min": 1,
             "max": 365,
             "step": 1,
