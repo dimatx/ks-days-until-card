@@ -1,7 +1,7 @@
 # Days until card for Kiosk Satellite
 
 <p align="center">
-  <img src="docs/images/layouts.png" width="800" alt="Days until cards in several sizes, showing 38 days till Italy as a phrase, a countdown, an event name and a one-row line.">
+  <img src="docs/images/layouts.png" width="800" alt="Days until cards in several sizes: 38 days till Italy over the date, 38 days over Italy with a progress bar, Italy over 38 days, and a one-row card with an inline progress bar.">
 </p>
 
 **38 days till Italy, on the dashboard everyone walks past.**
