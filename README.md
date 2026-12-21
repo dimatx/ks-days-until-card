@@ -1,49 +1,71 @@
+<div align="center">
+
+<img src="assets/icon.png" width="96" alt="Days until card">
+
 # Days until card for Kiosk Satellite
 
-<p align="center">
-  <img src="docs/images/layouts.png" width="800" alt="Days until cards in several sizes: 38 days till Italy over the date, 38 days over Italy with a progress bar, Italy over 38 days, and a one-row card with an inline progress bar.">
+### 38 days till Italy, on the dashboard everyone walks past.
+
+<p>
+<a href="https://github.com/jxlarrea/kiosk-satellite"><img src="https://img.shields.io/badge/Kiosk%20Satellite-2026.12.22%2B-41BDF5.svg" alt="Kiosk Satellite 2026.12.22 or newer"></a>
+<a href="https://github.com/dimatx/ks-days-until-card/releases/latest"><img src="https://img.shields.io/github/v/release/dimatx/ks-days-until-card?label=Release&color=e2702f" alt="The latest release"></a>
+<a href="https://github.com/dimatx/ks-days-until-card/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="MIT license"></a>
 </p>
 
-**38 days till Italy, on the dashboard everyone walks past.**
+A [Kiosk Satellite](https://github.com/jxlarrea/kiosk-satellite) plugin that adds a countdown card to native dashboards, driven by a Home Assistant date helper.
 
-Point the card at a Home Assistant date helper and name the event. Hold the card to change the date on the kiosk. **Requires Kiosk Satellite 2026.12.22 or newer.**
+<p>
+<a href="https://kiosksatellite.com/redirect/plugin/?repository=dimatx/ks-days-until-card"><img src="https://kiosksatellite.com/img/badges/plugin-add.svg" alt="Install in Kiosk Satellite"></a>
+</p>
 
-## Highlights
+<p>
+<a href="https://github.com/dimatx/ks-days-until-card#get-started">Get started</a> &middot;
+<a href="https://github.com/dimatx/ks-days-until-card#what-it-shows">What it shows</a> &middot;
+<a href="https://github.com/dimatx/ks-days-until-card#settings">Settings</a> &middot;
+<a href="https://github.com/dimatx/ks-days-until-card/blob/main/CHANGELOG.md">Changelog</a> &middot;
+<a href="https://github.com/dimatx/ks-days-until-card#contributing">Contributing</a>
+</p>
+
+<p>
+<img src="docs/images/layouts.png" width="800" alt="Days until cards in several sizes: 38 days till Italy over the date, 38 days over Italy with a progress bar, Italy over 38 days, and a one-row card with an inline progress bar.">
+</p>
+
+</div>
+
+## Features
 
 - **Looks like your other tiles.** Same icon, text sizes and font as built-in cards, following each display's text size.
 - **Fits any size.** Narrow cards switch to shorter forms (`38d till Italy`, `38d`) and the countdown always stays.
 - **Progress you can read.** An optional bar fills from a start date, such as when you booked, or starting a set number of days before the event. One-row cards show it too.
 - **Edit by holding.** Hold to pick a new date. Cancel leaves the helper untouched.
 
-## Install
+Also built in:
 
-[![Install in Kiosk Satellite](https://kiosksatellite.com/img/badges/plugin-add.svg)](https://kiosksatellite.com/redirect/plugin/?repository=dimatx/ks-days-until-card)
+- 🕐 **Hours and minutes** on the last day, with the countdown in the kiosk's timezone.
+- 🔤 **Six text layouts** to choose which line comes first.
+- ✅ **Clear states.** *Italy is today*, *Italy has passed* and plain prompts for a missing helper, never a negative number.
 
-Or add `https://github.com/dimatx/ks-days-until-card` under **Settings → Plugin Manager → Add plugin**. Enable **Days until card** on each kiosk.
+<details>
+<summary><b>Every feature in detail</b></summary>
 
-## Set up
+- **Native look.** Uses the same icon, text sizes and font as built-in cards and follows each display's text size. Text wraps, then ends with "…", like built-in tiles.
+- **Responsive text.** One-row cards join both lines (`Italy · 38d`, then `38d`). Two or more rows stack the main line over the line below, and one or two columns drop the icon. The line below is hidden when it would repeat the main line.
+- **Six text layouts.** Choose which of the event, the date and the countdown come first.
+- **Progress bar.** Off, filling from a start date helper, or starting a set number of days before the event (1 to 365, 30 by default).
+- **Accurate counting.** Days count in the kiosk's timezone. On the last day with a time set, the card shows hours, then minutes.
+- **Edit on the kiosk.** Hold the card to pick a new date. The card calls `input_datetime.set_datetime` on your helper, and only after you confirm.
+- **Plain failure states.** A missing, unavailable or time-only helper says **Select a date helper**, **Date unavailable** or **Use a helper with a date**.
 
-1. In Home Assistant, create a **Date and/or time** helper (**Settings → Devices & services → Helpers**) and set the event's date.
-2. On a native dashboard, choose **Add card → Days until**.
-3. Pick the helper and enter the event name, such as **Italy**.
+</details>
 
-| Setting | What it does |
-| --- | --- |
-| Date helper | The `input_datetime` helper with the event's date |
-| Event name | Such as **Italy**. Empty uses the helper's name |
-| Text | What the card says. The first part is the main line, the second the line below |
-| Progress bar | **Off**, **From a start date** or **Starts N days before** |
-| Start date helper | Where the bar starts. Used only by **From a start date** |
-| Start filling (days before) | N: how many days before the event the bar starts filling. Used only by **Starts N days before**. 30 by default |
+## Get started
 
-| Text | Shows |
-| --- | --- |
-| Days till event, then date *(default)* | **38 days till Italy** over Jan 26, 2027 |
-| Days till event only | **38 days till Italy** |
-| Days left, then event | **38 days** over Italy |
-| Days left, then date | **38 days** over Jan 26, 2027 |
-| Event, then days left | **Italy** over 38 days |
-| Date, then days till event | **Jan 26, 2027** over 38 days till Italy |
+You need Kiosk Satellite **2026.12.22** or newer and a Home Assistant **Date and/or time** helper.
+
+1. **Install it** with the badge above, or add `https://github.com/dimatx/ks-days-until-card` under **Settings → Plugin Manager → Add plugin**.
+2. **Enable it** by turning on **Days until card** on each kiosk.
+3. **Create the helper.** In Home Assistant, add a **Date and/or time** helper (**Settings → Devices & services → Helpers**) and set the event's date.
+4. **Add the card.** On a native dashboard, choose **Add card → Days until**, pick the helper and enter the event name, such as **Italy**.
 
 ## What it shows
 
@@ -57,7 +79,28 @@ Or add `https://github.com/dimatx/ks-days-until-card` under **Settings → Plugi
 
 **From a start date** fills with the share of time from the start date to the event that has passed, and hides while the start date is missing. **Starts N days before** starts filling N days before the event, so with N = 30, a 38-day countdown stays empty for 8 more days.
 
-## Layout
+## Settings
+
+| Setting | What it does |
+| --- | --- |
+| Date helper | The `input_datetime` helper with the event's date |
+| Event name | Such as **Italy**. Empty uses the helper's name |
+| Text | What the card says. The first part is the main line, the second the line below |
+| Progress bar | **Off**, **From a start date** or **Starts N days before** |
+| Start date helper | Where the bar starts. Used only by **From a start date** |
+| Start filling (days before) | N: how many days before the event the bar starts filling. Used only by **Starts N days before**. 30 by default |
+
+<details>
+<summary><b>Text layouts and card sizes</b></summary>
+
+| Text | Shows |
+| --- | --- |
+| Days till event, then date *(default)* | **38 days till Italy** over Jan 26, 2027 |
+| Days till event only | **38 days till Italy** |
+| Days left, then event | **38 days** over Italy |
+| Days left, then date | **38 days** over Jan 26, 2027 |
+| Event, then days left | **Italy** over 38 days |
+| Date, then days till event | **Jan 26, 2027** over 38 days till Italy |
 
 | Card size | Shows |
 | --- | --- |
@@ -65,13 +108,13 @@ Or add `https://github.com/dimatx/ks-days-until-card` under **Settings → Plugi
 | Two or more rows | The main line over the line below, with the bar under both. |
 | One or two columns | No icon. |
 
-The line below is hidden when it would repeat the main line. Text wraps, then ends with "…", like built-in tiles.
+</details>
 
-## Privacy
+## Where data goes
 
-Private by design: the card uses the kiosk's existing Home Assistant connection and sends nothing elsewhere. Holding the card calls `input_datetime.set_datetime` on the helper you chose, and only after you confirm.
+The card uses the kiosk's existing Home Assistant connection and sends nothing elsewhere. Holding the card calls `input_datetime.set_datetime` on the helper you chose, and only after you confirm.
 
-## Development
+## Contributing
 
 - **Test:** `node --test tests/test_template.js`, then `KS_PLUGIN_SDK=<sdk> python tests/test_package.py` after a build.
 - **Build:** edit `tools/generate_template.py` (not the generated JSON) and run it. Then `python tools/build.py <path-to-this-repo>` from the [plugin SDK](https://github.com/jxlarrea/kiosk-satellite-plugins).
